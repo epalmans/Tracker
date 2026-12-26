@@ -8,7 +8,7 @@ Simple site visit/statistics tracker for Laravel.
 Tracker provides a simple way to track your site visits and their statistics. This is a fork of [Arrtrust/Tracker](https://github.com/Arrtrust/Tracker) - providing the same functionality, but modernized.
 
 ## Features
-- Compatible with Laravel 11 and 12
+- Compatible with Laravel 11, 12 and 13
 - Middleware for automatically recording the site view
 - Associate site views to Eloquent models to track their views
 - Persists unique views based on URL, method, and IP address

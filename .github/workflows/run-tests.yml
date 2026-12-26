@@ -26,10 +26,10 @@ jobs:
                     - laravel: 13.*
                       php: 8.2
                 include:
-                    # PHP 8.6 compat. landed in Laravel 13.31
+                    # PHP 8.6 compat. landed in Laravel 13.32 (no caret: composer.bat on Windows strips it)
                     - laravel: 13.*
                       php: 8.6
-                      framework: ^13.31
+                      framework: ~13.32
 
         name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
@@ -43,13 +43,14 @@ jobs:
                   php-version: ${{ matrix.php }}
                   extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
                   coverage: none
-                  # lowest deps predate newer PHP versions; hide their deprecation noise
-                  ini-values: ${{ matrix.stability == 'prefer-lowest' && 'error_reporting=E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED' || '' }}
 
             - name: Setup problem matchers
-              run: |
-                  echo "::add-matcher::${{ runner.tool_cache }}/php.json"
-                  echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
+              run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
+
+            # lowest deps predate newer PHP versions; don't annotate their deprecation noise
+            - name: Setup PHP problem matcher
+              if: matrix.stability == 'prefer-stable'
+              run: echo "::add-matcher::${{ runner.tool_cache }}/php.json"
             - name: Install dependencies
               env:
                   COMPOSER_NO_SECURITY_BLOCKING: 1

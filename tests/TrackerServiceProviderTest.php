@@ -2,9 +2,11 @@
 
 namespace Palmans\Tracker\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
+
 class TrackerServiceProviderTest extends TestBase
 {
-    /** @test */
+    #[Test]
     public function it_registers_the_tracker_service()
     {
         $this->assertInstanceOf(
@@ -13,7 +15,7 @@ class TrackerServiceProviderTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_access_via_helper()
     {
         $this->assertInstanceOf(

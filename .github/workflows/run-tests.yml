@@ -10,7 +10,7 @@ jobs:
     test:
         runs-on: ${{ matrix.os }}
         strategy:
-            fail-fast: true
+            fail-fast: false
             matrix:
                 os: [ubuntu-latest, windows-latest]
                 laravel: [11.*, 12.*, 13.*]
@@ -25,12 +25,17 @@ jobs:
                       php: 8.6
                     - laravel: 13.*
                       php: 8.2
+                include:
+                    # PHP 8.6 compat. landed in Laravel 13.31
+                    - laravel: 13.*
+                      php: 8.6
+                      framework: ^13.31
 
         name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
@@ -38,6 +43,8 @@ jobs:
                   php-version: ${{ matrix.php }}
                   extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
                   coverage: none
+                  # lowest deps predate newer PHP versions; hide their deprecation noise
+                  ini-values: ${{ matrix.stability == 'prefer-lowest' && 'error_reporting=E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED' || '' }}
 
             - name: Setup problem matchers
               run: |
@@ -47,7 +54,7 @@ jobs:
               env:
                   COMPOSER_NO_SECURITY_BLOCKING: 1
               run: |
-                  composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
+                  composer require "laravel/framework:${{ matrix.framework || matrix.laravel }}" --no-interaction --no-update
                   composer update --${{ matrix.stability }} --prefer-dist --no-interaction
             - name: Execute tests
               run: vendor/bin/phpunit

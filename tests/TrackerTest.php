@@ -5,6 +5,7 @@ namespace Palmans\Tracker\Tests;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithSession;
 use Palmans\Tracker\Tracker;
 use Prophecy\PhpUnit\ProphecyTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 class TrackerTest extends TestBase
 {
@@ -38,7 +39,7 @@ class TrackerTest extends TestBase
         return $this->app->make('Palmans\Tracker\Tracker');
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_the_model_name()
     {
         $tracker = $this->getTracker();
@@ -49,7 +50,7 @@ class TrackerTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_makes_a_new_site_view_model()
     {
         $tracker = $this->getTracker();
@@ -60,7 +61,7 @@ class TrackerTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_the_current_view()
     {
         $tracker = $this->getTracker();
@@ -71,7 +72,7 @@ class TrackerTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_checks_if_the_current_view_is_unique()
     {
         $tracker = $this->getTracker();
@@ -89,7 +90,7 @@ class TrackerTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_checks_if_current_view_is_valid()
     {
         $tracker = $this->getTracker();
@@ -107,7 +108,7 @@ class TrackerTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_saves_the_current_view()
     {
         $tracker = $this->getTracker();
@@ -117,7 +118,7 @@ class TrackerTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_saves_only_once_if_uniqueness_configured()
     {
         $this->app->config->set('tracker.only_unique', true);
@@ -135,7 +136,7 @@ class TrackerTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_saves_if_uniqueness_not_configured()
     {
         $this->app->config->set('tracker.only_unique', false);
@@ -157,7 +158,7 @@ class TrackerTest extends TestBase
         $this->assertFalse($tracker->getCurrent()->unique);
     }
 
-    /** @test */
+    #[Test]
     public function it_adds_and_saves_trackables()
     {
         $tracker = $this->getTracker();
@@ -174,7 +175,7 @@ class TrackerTest extends TestBase
         $tracker->saveCurrent();
     }
 
-    /** @test */
+    #[Test]
     public function it_pauses_and_resumes_recording()
     {
         $tracker = $this->getTracker();

@@ -4,6 +4,7 @@ namespace Palmans\Tracker\Tests;
 
 use Palmans\Tracker\SiteView;
 use Carbon\Carbon;
+use PHPUnit\Framework\Attributes\Test;
 
 class CruncherTest extends TestBase
 {
@@ -34,7 +35,7 @@ class CruncherTest extends TestBase
         return $this->app->make('Palmans\Tracker\Tracker');
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_last_visited_date()
     {
         $cruncher = $this->getCruncher();
@@ -61,7 +62,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_last_visited_count()
     {
         $cruncher = $this->getCruncher();
@@ -90,7 +91,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_today_count()
     {
         $cruncher = $this->getCruncher();
@@ -119,7 +120,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_count_it_between()
     {
         $cruncher = $this->getCruncher();
@@ -153,7 +154,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_relative_year_count()
     {
         $cruncher = $this->getCruncher();
@@ -182,7 +183,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_relative_month_count()
     {
         $cruncher = $this->getCruncher();
@@ -211,7 +212,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_relative_week_count()
     {
         $cruncher = $this->getCruncher();
@@ -240,7 +241,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_count_for_day()
     {
         $cruncher = $this->getCruncher();
@@ -264,7 +265,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_count_per_month()
     {
         $cruncher = $this->getCruncher();
@@ -277,7 +278,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_count_per_week()
     {
         $cruncher = $this->getCruncher();
@@ -290,7 +291,7 @@ class CruncherTest extends TestBase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_gets_count_per_day()
     {
         $cruncher = $this->getCruncher();
